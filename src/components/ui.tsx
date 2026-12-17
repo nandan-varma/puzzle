@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 
 interface ContainerProps {
   children: ReactNode;
@@ -172,8 +173,8 @@ interface GameCardProps {
 
 export function GameCard({ href, name, desc, color }: GameCardProps) {
   return (
-    <a
-      href={href}
+    <Link
+      to={href}
       style={{
         display: 'block',
         padding: '1.5rem',
@@ -195,6 +196,6 @@ export function GameCard({ href, name, desc, color }: GameCardProps) {
       />
       <div style={{ fontWeight: '600', fontSize: '1.125rem' }}>{name}</div>
       <div style={{ fontSize: '0.875rem', color: '#6b7280' }}>{desc}</div>
-    </a>
+    </Link>
   );
 }

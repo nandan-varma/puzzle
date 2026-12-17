@@ -17,7 +17,7 @@ coverage
 # nyc test coverage
 .nyc_output
 
-# Grunt intermediate storage (http://gruntjs.com/creating-plugins#storing-task-files)
+# Grunt intermediate storage (http://gruntjs.com/creating-plugins#storing-intermediate-files)
 .grunt
 
 # node-waf configuration
@@ -35,11 +35,20 @@ jspm_packages
 
 # Optional REPL history
 .node_repl_history
-.next
+
+# Build output
+dist/
 
 # Environment variables
 .env.local
 .env*.local
+.dev.vars*
+!.dev.vars.example
+
+# Cloudflare
+.cloudflare/
+.wrangler
+worker-configuration.d.ts
 
 # TypeScript build cache
 tsconfig.tsbuildinfo
@@ -51,6 +60,7 @@ pnpm-debug.log
 # IDE
 .vscode/
 .idea/
-.vercel
 .env*
 .DS_Store
+
+!.env.example

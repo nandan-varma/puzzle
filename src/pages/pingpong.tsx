@@ -1,8 +1,7 @@
-'use client';
-
-import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { Container } from '@/components/ui';
+import { useDocumentTitle } from '@/lib/use-document-title';
 
 interface Ball {
   x: number;
@@ -11,7 +10,8 @@ interface Ball {
   vy: number;
 }
 
-export default function Pingpong() {
+export function Pingpong() {
+  useDocumentTitle('Ping Pong — Puzzle Game');
   const [leftY, setLeftY] = useState(150);
   const [rightY, setRightY] = useState(150);
   const [ball, setBall] = useState<Ball>({ x: 300, y: 200, vx: 4, vy: 2 });
@@ -226,7 +226,7 @@ export default function Pingpong() {
       </button>
 
       <Link
-        href="/"
+        to="/"
         style={{
           display: 'inline-block',
           marginLeft: '1rem',

@@ -1,12 +1,12 @@
-'use client';
-
-import Link from 'next/link';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { Button, Container } from '@/components/ui';
+import { useDocumentTitle } from '@/lib/use-document-title';
 
 type Pole = number[];
 
-export default function Logical() {
+export function Logical() {
+  useDocumentTitle('Tower of Hanoi — Puzzle Game');
   const [poles, setPoles] = useState<Pole[]>([[3, 2, 1], [], []]);
   const [selected, setSelected] = useState<{
     poleIndex: number;
@@ -113,7 +113,7 @@ export default function Logical() {
       >
         Reset
       </Button>
-      <Link href="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
+      <Link to="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
         Back to Home
       </Link>
     </Container>
