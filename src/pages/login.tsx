@@ -1,19 +1,19 @@
-'use client';
-
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { useRouter } from 'next/navigation';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { Button, Container, Input } from '@/components/ui';
 import { auth } from '@/lib/firebase';
+import { useDocumentTitle } from '@/lib/use-document-title';
 
-export default function Signup() {
-  const router = useRouter();
+export function Login() {
+  const navigate = useNavigate();
+  useDocumentTitle('Sign In — Puzzle Game');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSignup = async (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) {
       setError('Email is required');
@@ -23,31 +23,27 @@ export default function Signup() {
       setError('Password is required');
       return;
     }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters');
-      return;
-    }
 
     setIsLoading(true);
     setError(null);
 
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      router.push('/');
+      await signInWithEmailAndPassword(auth, email, password);
+      navigate('/');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Signup failed');
+      setError(err instanceof Error ? err.message : 'Login failed');
       setIsLoading(false);
     }
   };
 
   return (
     <Container>
-      <h1 style={{ marginBottom: '0.5rem' }}>Create Account</h1>
+      <h1 style={{ marginBottom: '0.5rem' }}>Welcome Back</h1>
       <p style={{ color: '#6b7280', marginBottom: '2rem' }}>
-        Sign up to start playing
+        Sign in to continue playing
       </p>
 
-      <form onSubmit={handleSignup}>
+      <form onSubmit={handleLogin}>
         <Input
           label="Email"
           id="email"
@@ -64,7 +60,7 @@ export default function Signup() {
           value={password}
           onChange={setPassword}
           disabled={isLoading}
-          placeholder="At least 6 characters"
+          placeholder="Enter your password"
         />
 
         {error && (
@@ -72,21 +68,21 @@ export default function Signup() {
         )}
 
         <Button type="submit" disabled={isLoading} style={{ width: '100%' }}>
-          {isLoading ? 'Creating account...' : 'Create Account'}
+          {isLoading ? 'Signing in...' : 'Sign In'}
         </Button>
       </form>
 
       <p style={{ marginTop: '1.5rem', textAlign: 'center', color: '#6b7280' }}>
-        Already have an account?{' '}
-        <a href="/login" style={{ color: '#3b82f6', textDecoration: 'none' }}>
-          Sign in
-        </a>
+        Don&apos;t have an account?{' '}
+        <Link to="/signup" style={{ color: '#3b82f6', textDecoration: 'none' }}>
+          Sign up
+        </Link>
       </p>
 
       <p style={{ marginTop: '1rem', textAlign: 'center' }}>
-        <a href="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
+        <Link to="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
           Back to Home
-        </a>
+        </Link>
       </p>
     </Container>
   );

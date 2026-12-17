@@ -16,14 +16,21 @@ Login and a dashboard track results across sessions, backed by Firebase.
 ## Getting started
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:5173](http://localhost:5173).
+
+## Deploy
+
+`pnpm build` builds the static SPA, and `pnpm deploy` deploys Worker `puzzle` to Cloudflare Workers at [puzzle.nandanvarma.com](https://puzzle.nandanvarma.com).
+
+Firebase client config is read at build time from `VITE_FIREBASE_*` (see `.env.example`).
 
 ## Built with
 
-- [Next.js](https://nextjs.org) (App Router)
+- [Vite](https://vite.dev) + [React Router](https://reactrouter.com)
 - [Firebase](https://firebase.google.com) — auth and stored results
-- Tailwind CSS
+- [Tailwind CSS](https://tailwindcss.com)
+- [Cloudflare Workers](https://workers.cloudflare.com) (static assets)

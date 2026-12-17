@@ -1,16 +1,9 @@
-'use client';
-
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { signOut } from 'firebase/auth';
+import { Link, useNavigate } from 'react-router';
 import { Button, Card, Container, GameCard } from '@/components/ui';
 import { auth } from '@/lib/firebase';
-
-interface User {
-  uid: string;
-  email: string | null;
-}
+import { useAuthUser } from '@/lib/use-auth-user';
+import { useDocumentTitle } from '@/lib/use-document-title';
 
 const games = [
   {
@@ -51,27 +44,17 @@ const games = [
   },
 ];
 
-export default function Home() {
-  const router = useRouter();
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(
-        currentUser ? { uid: currentUser.uid, email: currentUser.email } : null
-      );
-      setIsLoading(false);
-    });
-    return () => unsubscribe();
-  }, []);
+export function Home() {
+  const navigate = useNavigate();
+  const { user, loading } = useAuthUser();
+  useDocumentTitle('Puzzle Game');
 
   const handleSignOut = async () => {
     await signOut(auth);
-    router.push('/');
+    navigate('/');
   };
 
-  if (isLoading) {
+  if (loading) {
     return (
       <Container>
         <p>Loading...</p>
@@ -99,10 +82,10 @@ export default function Home() {
         <Card style={{ marginBottom: '2rem' }}>
           <p style={{ marginBottom: '1rem' }}>Sign in to track your progress</p>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
-            <Link href="/login" style={{ flex: 1, textAlign: 'center' }}>
+            <Link to="/login" style={{ flex: 1, textAlign: 'center' }}>
               <Button>Sign In</Button>
             </Link>
-            <Link href="/signup" style={{ flex: 1, textAlign: 'center' }}>
+            <Link to="/signup" style={{ flex: 1, textAlign: 'center' }}>
               <Button variant="outline">Sign Up</Button>
             </Link>
           </div>

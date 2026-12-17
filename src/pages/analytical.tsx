@@ -1,8 +1,7 @@
-'use client';
-
-import Link from 'next/link';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { Button, Container } from '@/components/ui';
+import { useDocumentTitle } from '@/lib/use-document-title';
 
 const grid = [
   ['C', 'R', 'O', 'W', 'N', 'S', 'A', 'R', 'M', 'O'],
@@ -29,7 +28,8 @@ const words = [
   'THRONE',
 ];
 
-export default function Analytical() {
+export function Analytical() {
+  useDocumentTitle('Word Search — Puzzle Game');
   const [selected, setSelected] = useState<[number, number][]>([]);
   const [found, setFound] = useState<string[]>([]);
   const [isSelecting, setIsSelecting] = useState(false);
@@ -134,7 +134,7 @@ export default function Analytical() {
         Reset
       </Button>
 
-      <Link href="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
+      <Link to="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
         Back to Home
       </Link>
     </Container>

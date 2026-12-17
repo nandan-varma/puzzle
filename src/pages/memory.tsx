@@ -1,9 +1,7 @@
-'use client';
-
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { Button, Container } from '@/components/ui';
+import { useDocumentTitle } from '@/lib/use-document-title';
 
 function shuffle<T>(arr: T[]): T[] {
   const a: T[] = [...arr];
@@ -26,8 +24,9 @@ interface Card {
 
 const VALUES = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
 
-export default function Memory() {
-  const router = useRouter();
+export function Memory() {
+  const navigate = useNavigate();
+  useDocumentTitle('Memory — Puzzle Game');
   const [cards, setCards] = useState<Card[]>([]);
   const [start, setStart] = useState<number | null>(null);
   const [time, setTime] = useState(0);
@@ -48,9 +47,9 @@ export default function Memory() {
 
   useEffect(() => {
     if (cards.length && cards.every((c) => c.flipped)) {
-      router.push('/analytical');
+      navigate('/analytical');
     }
-  }, [cards, router]);
+  }, [cards, navigate]);
 
   const click = (i: number) => {
     if (flipped.length === 2) return;
@@ -146,7 +145,7 @@ export default function Memory() {
       >
         Reset
       </Button>
-      <Link href="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
+      <Link to="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
         Back to Home
       </Link>
     </Container>

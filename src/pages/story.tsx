@@ -1,6 +1,10 @@
+import { Link } from 'react-router';
 import { Container } from '@/components/ui';
+import { useDocumentTitle } from '@/lib/use-document-title';
 
-export default function Story() {
+export function Story() {
+  useDocumentTitle('Mystery Mansion — Puzzle Game');
+
   return (
     <Container>
       <h1 style={{ marginBottom: '0.5rem' }}>Mystery Mansion</h1>
@@ -22,8 +26,8 @@ export default function Story() {
         <p> Solve all the puzzles to find Mr. Smith!</p>
       </div>
 
-      <a
-        href="/memory"
+      <Link
+        to="/memory"
         style={{
           display: 'inline-block',
           padding: '0.75rem 2rem',
@@ -34,12 +38,12 @@ export default function Story() {
         }}
       >
         Start Game
-      </a>
+      </Link>
 
       <p style={{ marginTop: '2rem' }}>
-        <a href="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
+        <Link to="/" style={{ color: '#6b7280', textDecoration: 'none' }}>
           Back to Home
-        </a>
+        </Link>
       </p>
     </Container>
   );

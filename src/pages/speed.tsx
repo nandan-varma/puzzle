@@ -1,10 +1,10 @@
-'use client';
-
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import { Button, Container } from '@/components/ui';
+import { useDocumentTitle } from '@/lib/use-document-title';
 
-export default function Speed() {
+export function Speed() {
+  useDocumentTitle('Whack-a-Mole — Puzzle Game');
   const [score, setScore] = useState(0);
   const [target, setTarget] = useState(0);
   const [over, setOver] = useState(false);
@@ -97,7 +97,7 @@ export default function Speed() {
         {over ? 'Play Again' : 'Restart'}
       </Button>
       <Link
-        href="/"
+        to="/"
         style={{ marginLeft: '1rem', color: '#6b7280', textDecoration: 'none' }}
       >
         Back to Home
